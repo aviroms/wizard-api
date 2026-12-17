@@ -1,0 +1,38 @@
+services:
+  wizard-api:
+    image: wizard-api:issue-3
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    user: "10001:10001"
+    restart: "no"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    expose:
+      - "8000"
+    volumes:
+      - type: bind
+        source: "${WIZARD_SECRETS_DIR:?Set WIZARD_SECRETS_DIR to an existing external directory}"
+        target: /run/secrets
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${WIZARD_CONFIG_DIR:?Set WIZARD_CONFIG_DIR to an existing external directory}"
+        target: /run/config
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - wizard-net
+
+networks:
+  wizard-net:
+    name: wizard-net
+    external: true
