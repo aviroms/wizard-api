@@ -2,7 +2,7 @@
 
 Serviciu REST intern pentru integrarea Avis Budget Wizard cu n8n, folosind Python, FastAPI și s3270 în Docker.
 
-**Stare:** discovery; serviciul nu este implementat sau instalat.
+**Stare:** inventar Docker analizat (17.12.2026); serviciul nu este încă implementat sau instalat. Validarea TLS și TN3270E rămâne deschisă.
 
 - [Reguli de lucru](AGENTS.md)
 - [Discovery și comenzi de inventariere](docs/discovery.md)
@@ -11,4 +11,4 @@ Serviciu REST intern pentru integrarea Avis Budget Wizard cu n8n, folosind Pytho
 
 Reutilizăm wizard-net, fără porturi publicate și fără modificarea workflow-urilor existente. TLS verificat obligatoriu. Exclusiv conectivitate și citire până la aprobare explicită pentru scriere.
 
-Primul pas: executarea inventarului din issue #1 și analiza rezultatelor. Nu porni containerul vechi înainte de analiză.
+Următoarea etapă: issue #3 (Dockerfile și Compose), pe baza inventarului din #1. Păstrăm containerul vechi oprit; nu modificăm workflow-urile n8n.
