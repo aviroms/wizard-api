@@ -1,0 +1,9 @@
+# Allowlist: only build inputs, never local configuration or credentials.
+**
+!Dockerfile
+!requirements.txt
+!app/
+app/**
+!app/__init__.py
+!app/main.py
+!app/healthcheck.py
